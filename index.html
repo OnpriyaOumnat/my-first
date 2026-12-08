@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัว | My Portfolio</title>
+    <!-- นำเข้าฟอนต์ภาษาไทยอ่านง่ายจาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ตั้งค่าสีหลักสไตล์มินิมอลพาสเทล (สามารถเปลี่ยนรหัสสีตรงนี้ได้) */
+        :root {
+            --bg-color: #fff9fb;          /* สีพื้นหลังขาวอมชมพูอ่อนมาก */
+            --card-bg: #ffffff;           /* สีพื้นหลังการ์ด */
+            --primary-pink: #f48fb1;      /* สีชมพูพาสเทลหลัก */
+            --light-pink: #fce4ec;        /* สีชมพูอ่อนสำหรับแท็กและไฮไลต์ */
+            --text-main: #4a4a4a;         /* สีตัวอักษรหลัก (เทาเข้ม สบายตา) */
+            --text-muted: #7a7a7a;        /* สีตัวอักษรรอง */
+            --border-color: #f8bbd0;      /* สีเส้นขอบอ่อนๆ */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.15);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ส่วนหัวและโปรไฟล์ */
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            background-color: var(--light-pink);
+            color: var(--primary-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            font-weight: 600;
+            margin: 0 auto 16px;
+            border: 3px solid var(--primary-pink);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: var(--primary-pink);
+            font-weight: 500;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ส่วนเนื้อหาแต่ละบล็อก */
+        section {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 20px;
+            background-color: var(--primary-pink);
+            border-radius: 4px;
+        }
+
+        .about-box {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            border: 1px dashed var(--border-color);
+        }
+
+        /* การ์ดทักษะและเครื่องมือ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(244, 143, 177, 0.15);
+        }
+
+        .skill-card h3 {
+            font-size: 0.95rem;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: var(--light-pink);
+            color: #c2185b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ส่วนช่องทางติดต่อ */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #ec407a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--primary-pink);
+            color: var(--primary-pink);
+            background-color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-pink);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ปรับการแสดงผลสำหรับหน้าจอมือถือ */
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ส่วนที่ 1: ข้อมูลโปรไฟล์หลัก (แก้ไขชื่อและคำแนะนำตัวตรงนี้) -->
+        <header>
+            <!-- ตัวอักษรย่อในวงกลมโปรไฟล์ -->
+            <div class="avatar">CS</div>
+            
+            <!-- ⚠️ คำเตือน: ใช้ชื่อเล่นหรือชื่อสมมติ ไม่ควรใส่ข้อมูลส่วนตัวที่ละเอียดอ่อน -->
+            <h1>สวัสดีครับ/ค่ะ ฉันชื่อ [ใส่ชื่อเล่นของคุณ]</h1>
+            <div class="subtitle">นักศึกษาสาขาวิทยาการคอมพิวเตอร์ (Computer Science)</div>
+            <p class="tagline">
+                ชอบการพัฒนาเว็บไซต์ การออกแบบ UX/UI โทนมินิมอล และการวิเคราะห์ข้อมูล 
+                กำลังฝึกฝนการใช้งาน Git และ GitHub!
+            </p>
+        </header>
+
+        <!-- ส่วนที่ 2: เกี่ยวกับฉัน -->
+        <section>
+            <h2>เกี่ยวกับฉัน (About Me)</h2>
+            <div class="about-box">
+                <p>
+                    ปัจจุบันกำลังศึกษาด้านวิทยาการคอมพิวเตอร์ สนใจในการสร้างเว็บแอปพลิเคชันที่ใช้งานง่าย 
+                    สบายตา และตอบโจทย์ผู้ใช้งาน รวมถึงกำลังพัฒนาทักษะด้าน Data Analysis 
+                    และการทำงานร่วมกับเครื่องมือ AI สมัยใหม่
+                </p>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: ทักษะและความสนใจ -->
+        <section>
+            <h2>ทักษะและเครื่องมือ (Skills & Tools)</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>การพัฒนาเว็บ (Web Dev)</h3>
+                    <div class="tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>ภาษาและข้อมูล (Code & Data)</h3>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>เครื่องมือและการออกแบบ</h3>
+                    <div class="tags">
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Git / GitHub</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 4: ช่องทางติดต่อ -->
+        <section>
+            <h2>ช่องทางติดต่อ (Contact)</h2>
+            <div class="contact-links">
+                <!-- ⚠️ คำเตือน: เปลี่ยนลิงก์เป็น GitHub ของคุณ และใช้อีเมลสมมติสำหรับงาน Public -->
+                <a href="https://github.com/username-example" target="_blank" class="btn btn-primary">
+                    GitHub Profile
+                </a>
+                <a href="mailto:hello@example.com" class="btn btn-outline">
+                    hello@example.com
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            สร้างขึ้นเพื่อฝึกปฏิบัติการ Push โค้ดขึ้น GitHub ครั้งแรก • 2026
+        </footer>
+    </div>
+
+</body>
+</html>
